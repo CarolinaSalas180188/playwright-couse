@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { LoginPage } from "../pages/LoginPage";
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 import { Market, User, Currency} from "../types";
 import marketJson from "../data/markets.json" with {type:"json"};
 import usersJson from "../data/users.json" with {type: "json"}; 
@@ -22,15 +22,13 @@ const currencySymbol: Partial <Record <Currency, string>> = {
 
 test.describe("Smoke parametrized by market", () =>{
     for(const market of markets) {
-        test(`TC-${market.code} - login + catalog in market ${market.code}`, async ({page})=> {
+        test(`TC-${market.code} - login + catalog in market ${market.code}`, async ({page}) => {
+            const loginPage = new LoginPage (page); //Esto no lo recomienda Gilberto, 
             //Arrage
-                    await page.goto("/"); 
+            await loginPage.goTo();     
                     
                     //Act
-                    await page.getByTestId("username-desktop").fill(standarUser.username);             
-                    await page.getByTestId("password-desktop").fill(standarUser.password);          
-                    await page.getByTestId(`market-${market.code}`).click();
-                    await page.getByTestId("login-button-desktop").click();
+                    await loginPage.loginMarket(standarUser, market.code)
             
                      //Assert
       await expect(page).toHaveURL(/\/catalog/);

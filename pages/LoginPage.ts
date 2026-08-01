@@ -1,6 +1,7 @@
 import {expect, type Locator } from "@playwright/test";
 import { BasePage } from "./BasePage";
 import type { CountryCode, User } from "../types"; 
+//import { CountryCode } from '../types/omnipizza';
 
 
 export class LoginPage extends BasePage{
@@ -49,6 +50,11 @@ export class LoginPage extends BasePage{
         await this.passwordInput.fill(user.password);
         await this.singInButton.click();
     }
-    async loginMarket(user: User, code: )
+    async loginMarket(user: User, code: CountryCode):Promise<void>{
+        await this.selectMartket(code);
+        await this.loginAs(user);
+        await this.waitForUrl(/\/catalog/);
+
+    }
 
 }

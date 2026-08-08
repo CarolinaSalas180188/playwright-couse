@@ -25,10 +25,10 @@ test.describe("Smoke parametrized by market", () =>{
         test(`TC-${market.code} - login + catalog in market ${market.code}`, async ({page}) => {
             const loginPage = new LoginPage (page); //Esto no lo recomienda Gilberto, 
             //Arrage
-            await loginPage.goTo();     
+            await loginPage.goto();     
                     
                     //Act
-                    await loginPage.loginMarket(standarUser, market.code)
+                    await loginPage.loginInMarket(standarUser, market.code)
             
                      //Assert
       await expect(page).toHaveURL(/\/catalog/);

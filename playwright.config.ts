@@ -51,8 +51,8 @@ export default defineConfig({
       use: {...devices['Desktop Chrome'], storageState: ".auth/user.json"},
       dependencies: ["setup"],
       testMatch: [/tests\/.*\.spec\.ts/]
-    }
-    /* {
+    },
+    {
       name: 'ui-chromium',
       use: { ...devices['Desktop Chrome'] },
     },
@@ -65,7 +65,13 @@ export default defineConfig({
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
-    }, */
+    },
+
+    {
+      name: "api",
+      use: { baseURL: process.env.API_URL ?? "https://omnipizza-backend.onrender.com" },
+      testMatch: [/tests\/api\/.*\.spec\.ts/]
+    }
 
     /* Test against mobile viewports. */
     // {
